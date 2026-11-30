@@ -24,17 +24,17 @@ does. No Poetry installation is required.
 
 ## GitHub Actions credentials
 
-CI checks out the public `albertsdk/hsync-common` repository at `main`.
-Release builds also fetch the public `albertsdk/hsync-client` repository when
-bundling the engine. Tag builds use the matching tag in each dependency and
-manual builds use `main`. GitHub supplies the job's temporary `GITHUB_TOKEN`
-for these checkouts. Fork maintainers can run them without creating an
-`HSYNC_COMMON_PAT` secret. Dependency checkouts do not persist credentials for
-subsequent Git commands.
+CI checks out the public `albertsdk/hsync-common` repository at `main`. Release
+builds also fetch the public `albertsdk/hsync-client` repository when bundling
+the engine. Tag builds use the matching tag in each dependency and manual builds
+use `main`. GitHub supplies the job's temporary `GITHUB_TOKEN` for these
+checkouts, so a fork needs no `HSYNC_COMMON_PAT` secret, and the dependency
+checkouts do not persist credentials for later Git commands.
 
-CI and release builds request `contents: read`. The job that publishes the
-GitHub Release receives `contents: write`. Publishing to the Snap Store uses
-the separate `SNAPCRAFT_STORE_CREDENTIALS` secret when enabled.
+CI and release builds request `contents: read` and keep `persist-credentials`
+off; only the job that publishes the GitHub Release receives `contents: write`.
+Publishing to the Snap Store uses the separate `SNAPCRAFT_STORE_CREDENTIALS`
+secret when enabled.
 
 ## Building the Binary
 
